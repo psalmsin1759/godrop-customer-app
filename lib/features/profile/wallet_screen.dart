@@ -32,24 +32,32 @@ class WalletScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  Text('GODROP WALLET BALANCE', style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 11, letterSpacing: 0.8, fontWeight: FontWeight.w500)),
-                  const SizedBox(height: 6),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      const Text('₦ ', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w400)),
-                      const Text('4,820', style: TextStyle(color: Colors.white, fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1)),
-                      Text('.50', style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 22, fontWeight: FontWeight.w400)),
-                    ],
-                  ),
-                  Text('≈ \$3.10 USD', style: TextStyle(color: Colors.white.withOpacity(0.55), fontSize: 13)),
-                  const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      _WalletBtn(label: '↑ Top up', onTap: () {}),
-                      const SizedBox(width: 12),
-                      _WalletBtn(label: '↓ Withdraw', onTap: () {}, outlined: true),
-                    ],
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 18),
+                    decoration: BoxDecoration(color: Colors.black.withOpacity(0.19), borderRadius: BorderRadius.circular(14)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('GODROP WALLET BALANCE', style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 13, letterSpacing: 0.8, fontWeight: FontWeight.bold)),
+                        const SizedBox(height: 6),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            const Text('₦ ', style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w400)),
+                            const Text('4,820', style: TextStyle(color: Colors.white, fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1)),
+                            Text('.50', style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 22, fontWeight: FontWeight.w400)),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        Row(
+                          children: [
+                            Expanded(child: _WalletBtn(label: '↑ Top up', onTap: () {})),
+                            const SizedBox(width: 12),
+                            Expanded(child: _WalletBtn(label: '↓ Withdraw', onTap: () {}, outlined: true)),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -61,25 +69,13 @@ class WalletScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Quick actions
-                  Container(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    decoration: BoxDecoration(color: GodropColors.white, borderRadius: BorderRadius.circular(14)),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _QuickAction(icon: Icons.send_rounded, label: 'Send'),
-                        _QuickAction(icon: Icons.credit_card_rounded, label: 'Cards'),
-                        _QuickAction(icon: Icons.phone_android_rounded, label: 'Airtime'),
-                        _QuickAction(icon: Icons.receipt_long_rounded, label: 'Bills'),
-                      ],
-                    ),
-                  ),
+                 
+                 
                   const SizedBox(height: 20),
-                  Row(
+                  const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text('Recent activity', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: GodropColors.ink)),
+                      Text('Recent activity', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: GodropColors.ink)),
                       Text('See all', style: TextStyle(fontSize: 14, color: GodropColors.blue)),
                     ],
                   ),

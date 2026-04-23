@@ -1,9 +1,30 @@
+import 'package:GoDrop/shared/services/user_prefs.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../app/theme.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+
+
+  String _userName = '';
+  String _email = '';
+  String _phone = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _userName = UserPrefs.name;
+    _email = UserPrefs.email;
+    _phone = UserPrefs.email;
+   
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,8 +57,8 @@ class ProfileScreen extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Adaeze Okonkwo', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
-                          const Text('+234 803 414 2290', style: TextStyle(color: Colors.white70, fontSize: 13)),
+                           Text(_userName, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
+                           Text(_email, style: const TextStyle(color: Colors.white70, fontSize: 13)),
                           const SizedBox(height: 4),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -52,7 +73,7 @@ class ProfileScreen extends StatelessWidget {
                   // Stats
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    decoration: BoxDecoration(color: Colors.white.withOpacity(0.12), borderRadius: BorderRadius.circular(14)),
+                    decoration: BoxDecoration(color: Colors.black.withOpacity(0.19), borderRadius: BorderRadius.circular(14)),
                     child: const Row(
                       children: [
                         Expanded(child: _StatItem(value: '42', label: 'Orders')),
